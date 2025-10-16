@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>captcha--demo</title></head><body>
+<h1 id="title">captcha--demo</h1>
+<div id="demo"></div>
+<script>
+const params = new URLSearchParams(location.search);
+const url = params.get('url') || 'sample.png';
+if (url) {
+  document.getElementById('demo').innerHTML = `<img id="img" src="${url}" alt="captcha image">`;
+}
+setTimeout(() => {
+  const s = document.createElement('div');
+  s.id = 'solved';
+  s.textContent = 'SAMPLE_SOLUTION';
+  document.body.appendChild(s);
+}, 1000);
+</script>
+</body></html>
